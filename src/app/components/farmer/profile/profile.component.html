@@ -1,0 +1,21 @@
+<h2 class="page-title">Profile</h2>
+
+@if (loading()) {
+  <p class="muted">Loading...</p>
+} @else if (errorMsg()) {
+  <p class="alert-error">{{ errorMsg() }}</p>
+} @else if (profile(); as p) {
+  <div class="profile-card">
+    <div class="profile-head">
+      <h2>{{ p.fullName }}</h2>
+      <span [class]="statusClass(p.status)">{{ p.status }}</span>
+    </div>
+    <div class="grid-2">
+      <div><label>Email</label><p>{{ p.email }}</p></div>
+      <div><label>Phone</label><p>{{ p.phone }}</p></div>
+      <div><label>National ID</label><p>{{ p.nationalId }}</p></div>
+      <div><label>Cooperative</label><p>{{ p.cooperativeName }}</p></div>
+      <div><label>Registered On</label><p>{{ p.registeredAt | date:'mediumDate' }}</p></div>
+    </div>
+  </div>
+}

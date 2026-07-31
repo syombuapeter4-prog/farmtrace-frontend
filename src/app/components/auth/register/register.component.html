@@ -1,0 +1,96 @@
+<div class="auth-page">
+  <div class="top-strip"></div>
+  <header class="brand-bar">FarmTrace</header>
+  <div class="hero hero-compact">
+    <h1>Farmer Registration</h1>
+    <p>Join your cooperative on FarmTrace</p>
+  </div>
+  <div class="card card-wide">
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <h3 class="section-title">Personal Details</h3>
+      <div class="grid-2">
+        <div class="field-col">
+          <label>Full Name</label>
+          <input type="text" formControlName="fullName" placeholder="e.g. Jane Wanjiku" />
+        </div>
+        <div class="field-col">
+          <label>National ID</label>
+          <input type="text" formControlName="nationalId" placeholder="National ID number" />
+        </div>
+        <div class="field-col">
+          <label>Email Address</label>
+          <input type="email" formControlName="email" placeholder="you@example.com" />
+        </div>
+        <div class="field-col">
+          <label>Password</label>
+          <input type="password" formControlName="password" placeholder="At least 6 characters" />
+        </div>
+        <div class="field-col">
+          <label>Phone Number</label>
+          <input type="tel" formControlName="phone" placeholder="07XXXXXXXX" />
+        </div>
+      </div>
+      <h3 class="section-title">Farm Details</h3>
+      <div class="grid-2">
+        <div class="field-col">
+          <label>Farm Size (acres)</label>
+          <input type="number" step="0.1" formControlName="farmSizeAcres" placeholder="e.g. 2.5" />
+        </div>
+        <div class="field-col">
+          <label>Crop Type</label>
+          <select formControlName="cropType">
+            <option value="TEA">Tea</option>
+            <option value="COFFEE">Coffee</option>
+          </select>
+        </div>
+        <div class="field-col">
+          <label>County</label>
+          <input type="text" formControlName="county" placeholder="e.g. Kiambu" />
+        </div>
+        <div class="field-col">
+          <label>Location</label>
+          <input type="text" formControlName="location" placeholder="Ward / village" />
+        </div>
+        <div class="field-col">
+          <label>Cooperative</label>
+          <select formControlName="cooperativeId">
+            <option value="" disabled selected>Select your cooperative</option>
+            @for (coop of cooperatives(); track coop.id) {
+              <option [value]="coop.id">{{ coop.name }}</option>
+            }
+            <option value="OTHER">Other (not listed)</option>
+          </select>
+        </div>
+        @if (isOtherSelected()) {
+          <div class="field-col">
+            <label>Cooperative Name</label>
+            <input type="text" formControlName="customCooperativeName" placeholder="Enter your cooperative's name" />
+          </div>
+        }
+      </div>
+      <h3 class="section-title">GPS Location</h3>
+      <div class="grid-2">
+        <div class="field-col">
+          <label>Latitude</label>
+          <input type="number" step="0.000001" formControlName="gpsLatitude" />
+        </div>
+        <div class="field-col">
+          <label>Longitude</label>
+          <input type="number" step="0.000001" formControlName="gpsLongitude" />
+        </div>
+      </div>
+      <button type="button" class="btn-secondary" (click)="useMyLocation()" [disabled]="locating()">
+        {{ locating() ? 'Locating...' : 'Use My Current Location' }}
+      </button>
+      <h3 class="section-title">Farm Photos</h3>
+      <input type="file" accept="image/png,image/jpeg" multiple (change)="onPhotosSelected($event)" />
+      <small class="hint">Up to 5 photos, JPG or PNG, max 5MB each.</small>
+      @if (errorMsg()) { <div class="alert-error">{{ errorMsg() }}</div> }
+      @if (successMsg()) { <div class="alert-success">{{ successMsg() }}</div> }
+      <button type="submit" class="btn-primary" [disabled]="loading()">
+        {{ loading() ? 'Submitting...' : 'Register' }}
+      </button>
+    </form>
+  </div>
+  <p class="switch-link">Already have an account? <a routerLink="/login">Sign In</a></p>
+</div>

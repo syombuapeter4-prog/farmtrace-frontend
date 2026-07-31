@@ -1,0 +1,20 @@
+<h2 class="page-title">All Farmers</h2>
+
+<input
+  type="text"
+  class="search-box"
+  placeholder="Search by name, county, or cooperative..."
+  (input)="onSearch($event)"
+/>
+
+@if (loading()) {
+  <p class="muted">Loading...</p>
+} @else if (errorMsg()) {
+  <p class="alert-error">{{ errorMsg() }}</p>
+} @else {
+  @for (farmer of filtered(); track farmer.id) {
+    <app-farmer-card [farmer]="farmer" [showActions]="false"></app-farmer-card>
+  } @empty {
+    <p class="muted">No farmers found.</p>
+  }
+}

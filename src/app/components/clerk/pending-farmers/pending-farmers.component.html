@@ -1,0 +1,19 @@
+<h2 class="page-title">Pending Farmers</h2>
+
+@if (loading()) {
+  <p class="muted">Loading...</p>
+} @else if (errorMsg()) {
+  <p class="alert-error">{{ errorMsg() }}</p>
+} @else {
+  @for (farmer of farmers(); track farmer.id) {
+    <app-farmer-card
+      [farmer]="farmer"
+      [showActions]="true"
+      [actionLoading]="actioningId() === farmer.id"
+      (approve)="onApprove($event)"
+      (reject)="onReject($event)">
+    </app-farmer-card>
+  } @empty {
+    <p class="muted">No farmers awaiting approval.</p>
+  }
+}

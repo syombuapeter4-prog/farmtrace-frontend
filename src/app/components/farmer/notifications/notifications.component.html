@@ -1,0 +1,14 @@
+<h2 class="page-title">Notifications</h2>
+
+<div class="profile-card">
+  @if (hasUnread()) {
+    <div class="notice">
+      <span>{{ statusMessage() }}</span>
+      <button (click)="acknowledge()">Mark as read</button>
+    </div>
+  } @else {
+    <p class="muted">
+      No new notifications. Current status: <strong>{{ status() }}</strong>
+    </p>
+  }
+</div>

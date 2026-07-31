@@ -1,0 +1,21 @@
+<div class="farmer-row">
+  <div class="farmer-row-main">
+    <strong>{{ farmer.fullName }}</strong>
+    <span [class]="statusClass(farmer.status)">{{ farmer.status }}</span>
+  </div>
+  <div class="farmer-row-meta">
+    <span>{{ farmer.phone }}</span>
+    <span>{{ farmer.county }}</span>
+    <span>{{ farmer.cropType }}</span>
+    <span>{{ farmer.cooperativeName }}</span>
+  </div>
+
+  @if (showActions) {
+    <div class="actions">
+      <button class="btn-approve" [disabled]="actionLoading"
+              (click)="approve.emit(farmer.id)">Approve</button>
+      <button class="btn-reject" [disabled]="actionLoading"
+              (click)="reject.emit(farmer.id)">Reject</button>
+    </div>
+  }
+</div>

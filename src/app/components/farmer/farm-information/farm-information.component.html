@@ -1,0 +1,43 @@
+<h2 class="page-title">Farm Information</h2>
+@if (loading()) {
+  <p class="muted">Loading...</p>
+} @else if (errorMsg()) {
+  <p class="alert-error">{{ errorMsg() }}</p>
+} @else if (profile(); as p) {
+  <div class="profile-card">
+    <div class="grid-2">
+      <div><label>Crop Type</label><p>{{ p.cropType }}</p></div>
+      <div><label>Farm Size</label><p>{{ p.farmSizeAcres }} acres</p></div>
+      <div><label>County</label><p>{{ p.county }}</p></div>
+      <div><label>Location</label><p>{{ p.location }}</p></div>
+      <div>
+        <label>GPS Coordinates</label>
+        <p>
+          <a [href]="mapsLink(p.gpsLatitude, p.gpsLongitude)" target="_blank">
+            {{ p.gpsLatitude }}, {{ p.gpsLongitude }}
+          </a>
+        </p>
+      </div>
+    </div>
+    <h3>Farm Photos</h3>
+
+    <div class="upload-row">
+      <input type="file" accept="image/jpeg,image/png" multiple (change)="onFileSelected($event)" />
+      <p class="muted" style="font-size: 0.85rem;">Up to 5 photos, JPG or PNG, max 5MB each.</p>
+      @if (uploadError()) {
+        <p class="alert-error">{{ uploadError() }}</p>
+      }
+    </div>
+
+    <div class="photo-grid">
+      @for (photo of p.photos; track photo.id) {
+        <div class="photo-item">
+          <img [src]="photo.fileUrl" alt="Farm photo" />
+          <button type="button" class="btn-remove-photo" (click)="removePhoto(photo.id)">Remove</button>
+        </div>
+      } @empty {
+        <p class="muted">No photos uploaded.</p>
+      }
+    </div>
+  </div>
+}

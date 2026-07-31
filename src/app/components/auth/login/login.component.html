@@ -1,0 +1,53 @@
+<div class="auth-page">
+  <div class="top-strip"></div>
+  <header class="brand-bar">FarmTrace</header>
+  <div class="hero">
+    <svg viewBox="0 0 24 24" fill="white" width="56" height="56">
+      <path d="M12 2L4 14h5v8h6v-8h5L12 2z"/>
+    </svg>
+    <h1>FarmTrace</h1>
+    <p>Sign in to your account</p>
+  </div>
+  <div class="card">
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="field">
+        <span class="icon">&#9993;</span>
+        <input type="email" formControlName="email" placeholder="Email address" />
+      </div>
+      @if (form.get('email')?.touched && form.get('email')?.invalid) {
+        <small class="field-error">Enter a valid email address.</small>
+      }
+      <div class="field">
+        <span class="icon">&#128274;</span>
+        <input [type]="showPassword() ? 'text' : 'password'"
+               formControlName="password" placeholder="Password" />
+        <button type="button" class="eye-btn" (click)="togglePassword()">&#128065;</button>
+      </div>
+      @if (form.get('password')?.touched && form.get('password')?.invalid) {
+        <small class="field-error">Password must be at least 6 characters.</small>
+      }
+
+      <!-- TEMPORARY — MOCK LOGIN ROLE SELECTOR (remove once backend is ready) -->
+      <div class="field">
+        <select formControlName="mockRole" style="width: 100%; padding: 10px; border-radius: 6px;">
+          <option value="FARMER">Test as Farmer</option>
+          <option value="CLERK">Test as Clerk</option>
+        </select>
+      </div>
+      <!-- END TEMPORARY MOCK LOGIN -->
+
+      <div class="forgot-row">
+        <a href="javascript:void(0)">Forgot Password?</a>
+      </div>
+      @if (errorMsg()) {
+        <div class="alert-error">{{ errorMsg() }}</div>
+      }
+      <button type="submit" class="btn-primary" [disabled]="loading()">
+        {{ loading() ? 'Signing in...' : 'Sign In' }}
+      </button>
+    </form>
+  </div>
+  <p class="switch-link">
+    Don't have an account? <a routerLink="/register">Register</a>
+  </p>
+</div>
